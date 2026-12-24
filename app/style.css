@@ -277,6 +277,18 @@ textarea {
   font-weight: 400;
   font-size: 16px;
 }
+select,
+input[type="date"] {
+  height: 44px;
+}
+input[type="date"] {
+  appearance: none;
+  min-width: 0;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
+}
 input::file-selector-button {
   background: var(--mint);
   padding: 4px 8px;
