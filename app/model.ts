@@ -6,6 +6,8 @@ export type Entry = {
   date: string;
   story: string;
   photo: string;
+  profile?: string | null;
+  alias?: string | null;
 };
 export const amounts = [5, 10, 20, 50, 100];
 export const normalize = (value: string) =>

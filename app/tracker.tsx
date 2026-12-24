@@ -3,6 +3,11 @@ import { useEffect, useRef, useState, FormEvent } from "react";
 import { SignInButton, UserButton, useAuth } from "@clerk/nextjs";
 import { Entry, amounts, normalize, today, valid, validate } from "./model";
 
+import { Community } from "./community";
+import { Journey } from "./journey";
+import { Scanner } from "./scanner";
+import places from "./places.json";
+
 const sample = "AA20184632";
 const examples: Entry[] = [
   [
@@ -121,6 +126,7 @@ export default function Tracker({
   const [busy, setBusy] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [revision, setRevision] = useState(0);
   const history = rows.filter((r) => r.serial === serial);
   const recent = rows.filter(
     (r, i) => rows.findIndex((v) => v.serial === r.serial) === i,
@@ -128,8 +134,18 @@ export default function Tracker({
   useEffect(() => {
     if (live)
       fetch("/api/sightings")
-        .then((r) => r.json())
-        .then(setRows)
+        .then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        })
+        .then((entries: Entry[]) =>
+          setRows((old) =>
+            [
+              ...entries,
+              ...old.filter((o) => !entries.some((e) => e.id === o.id)),
+            ].sort((a, b) => b.date.localeCompare(a.date)),
+          ),
+        )
         .catch(() => setWarning("Could not load sightings. Refresh to retry."));
     else
       try {
@@ -142,7 +158,15 @@ export default function Tracker({
       } catch {
         setWarning("Browser storage is unavailable.");
       }
-  }, [live]);
+  }, [live, revision]);
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const key = params.get("note");
+    if (key) void lookup(key);
+    else if (params.has("profile")) open("profile:" + params.get("profile"));
+    else if (params.has("settings")) open("settings");
+    else if (params.has("leaders")) open("leaders");
+  }, []);
   function open(view: string) {
     setError("");
     setMode(view);
@@ -174,6 +198,7 @@ export default function Tracker({
       setSerial(key);
       open("history");
     } catch {
+      dialog.current?.close();
       setWarning("Lookup failed. Please try again.");
     } finally {
       setBusy(false);
@@ -287,12 +312,23 @@ export default function Tracker({
                   lookup(query);
                 }}
               >
-                <Icon name="search" />
+                <Scanner
+                  onStatus={setWarning}
+                  onRead={(value) => {
+                    setQuery(value);
+                    setWarning(
+                      "Check the scanned serial, then select Track note.",
+                    );
+                  }}
+                />
                 <input
                   aria-label="Serial number"
                   placeholder="Enter serial number"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setWarning("");
+                  }}
                   maxLength={20}
                 />
                 <button className="solid" disabled={busy}>
@@ -319,6 +355,25 @@ export default function Tracker({
           </div>
         </section>
         <section className="wrap feed">
+          <div className="trailnav">
+            <button onClick={() => open("leaders")}>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+              >
+                <path d="M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 2v6m-5 1h10" />
+              </svg>
+              Leaderboard
+            </button>
+            <button onClick={() => open("settings")}>
+              <Icon name="user" />
+              My profile
+            </button>
+          </div>
           <div className="flex items-center justify-between">
             <h2>Recent sightings</h2>
             {recent.length > 3 && (
@@ -366,6 +421,12 @@ export default function Tracker({
         <button onClick={() => open("help")}>How it works</button>
       </footer>
       <dialog
+        onClose={() => {
+          if (dialog.current?.open) return;
+          setMode("");
+          if (location.search)
+            window.history.replaceState(null, "", location.pathname);
+        }}
         ref={dialog}
         aria-label="NoteTrail"
         onClick={(e) => {
@@ -380,6 +441,18 @@ export default function Tracker({
           >
             <Icon name="close" />
           </button>
+          {(mode === "settings" ||
+            mode === "leaders" ||
+            mode.startsWith("profile:")) && (
+            <Community
+              key={mode}
+              view={mode}
+              live={live}
+              rows={rows}
+              lookup={lookup}
+              refresh={() => setRevision((n) => n + 1)}
+            />
+          )}
           {mode === "help" && (
             <>
               <h2>How it works</h2>
@@ -425,6 +498,7 @@ export default function Tracker({
                 <Icon name="plus" />
                 Log a note
               </button>
+              {history.length > 0 && <Journey rows={history} />}
               {history.map((r) => (
                 <section className="event" key={r.id}>
                   <strong>
@@ -447,6 +521,14 @@ export default function Tracker({
                     </a>
                   )}
                   <p>{r.story}</p>
+                  {r.profile && (
+                    <button
+                      className="profilelink"
+                      onClick={() => open("profile:" + r.profile)}
+                    >
+                      Logged by {r.alias}
+                    </button>
+                  )}
                 </section>
               ))}
             </>
@@ -456,7 +538,7 @@ export default function Tracker({
               <h2>Log a note</h2>
               <p>
                 {live
-                  ? "Sightings and photos are public. Leave out addresses and personal details."
+                  ? "Sightings and photos are public. If you publish a profile, your display name appears with each sighting. Leave out personal details."
                   : "Demo sightings are saved only in this browser."}
               </p>
               <label>
@@ -465,9 +547,11 @@ export default function Tracker({
                   required
                   name="serial"
                   placeholder={sample}
-                  defaultValue={serial}
+                  value={serial}
+                  onChange={(e) => setSerial(e.target.value)}
                 />
               </label>
+              <Scanner onRead={setSerial} label="Scan serial number" />
               <div className="flex gap-4">
                 <label>
                   Value
@@ -492,7 +576,12 @@ export default function Tracker({
               </div>
               <label>
                 Town or city
-                <input required name="city" maxLength={70} />
+                <input required name="city" list="towns" maxLength={70} />
+                <datalist id="towns">
+                  {Object.keys(places).map((name) => (
+                    <option key={name} value={name} />
+                  ))}
+                </datalist>
               </label>
               <label>
                 Story (optional)
