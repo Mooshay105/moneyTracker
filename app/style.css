@@ -361,7 +361,7 @@ input::file-selector-button {
   .search input {
     font-size: 16px;
   }
-  .search button svg {
+  .search .solid svg {
     display: none;
   }
   .hint {
@@ -391,4 +391,128 @@ input::file-selector-button {
   h2 {
     font-size: 28px;
   }
+}
+.trailnav {
+  display: flex;
+  justify-content: space-between;
+  margin: -48px 0 38px;
+  padding: 18px 0;
+  border-bottom: 1px solid #d2e4dc;
+  color: var(--green);
+}
+.ranking {
+  width: 100%;
+  text-align: left;
+  border-top: 1px solid #dae6df;
+  padding: 16px 0;
+  gap: 14px;
+}
+.ranking b {
+  background: var(--mint);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  text-align: center;
+  line-height: 32px;
+}
+.ranking strong {
+  margin-left: auto;
+}
+.ranking small {
+  display: block;
+  font-weight: 400;
+  color: #536d64;
+}
+.settings label:has([type="checkbox"]) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 22px 0 5px;
+}
+.settings input[type="checkbox"] {
+  margin: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--green);
+}
+.settings p {
+  font-size: 14px;
+  margin: 10px 0 14px;
+}
+.settings a,
+.profilelink {
+  text-decoration: underline;
+  color: var(--green);
+}
+.stats {
+  display: flex;
+  gap: 25px;
+  margin: 20px 0 12px;
+}
+.stats strong {
+  display: block;
+  font-size: 23px;
+}
+.stats span,
+.journey small {
+  font-size: 13px;
+  color: #426556;
+}
+.map {
+  height: 245px;
+  border-radius: 12px;
+  background: #deebe6;
+  isolation: isolate;
+}
+.journey small {
+  display: block;
+  margin-top: 10px;
+}
+.journey a {
+  text-decoration: underline;
+}
+.scan {
+  color: var(--green);
+  padding: 5px 2px;
+}
+article .scan {
+  margin: -6px 0 14px;
+}
+.search input:focus-visible {
+  outline: none;
+}
+.search:focus-within {
+  box-shadow: 0 0 0 2px var(--green);
+}
+@media (max-width: 760px) {
+  .trailnav {
+    margin: -32px 0 24px;
+  }
+  .trailnav button {
+    font-size: 14px;
+  }
+  .search {
+    gap: 4px;
+  }
+  .search .solid {
+    padding: 0 9px;
+  }
+}
+.stopmarker {
+  background: #075542;
+  border: 2px solid white;
+  border-radius: 50%;
+  color: white;
+  line-height: 22px;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 1px 4px #12463466;
+}
+.search {
+  position: relative;
+}
+.scanstatus {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 12px;
 }
