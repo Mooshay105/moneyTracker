@@ -1,0 +1,394 @@
+@import "tailwindcss";
+:root {
+  --ink: #103f34;
+  --green: #08664f;
+  --mint: #e6f4eb;
+}
+body {
+  font:
+    16px/1.5 Arial,
+    sans-serif;
+  color: var(--ink);
+  background: #fdfefb;
+}
+.wrap {
+  width: min(86%, 1180px);
+  margin: auto;
+}
+button,
+.brand,
+.meta,
+.event strong,
+.fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+button,
+.brand {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+button:hover,
+a:hover {
+  color: #138363;
+}
+button:disabled {
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 3px solid #c18819;
+  outline-offset: 3px;
+}
+nav {
+  height: 84px;
+}
+.brand {
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -1.4px;
+  gap: 11px;
+}
+.brand svg {
+  width: 39px;
+  height: 39px;
+  transform: rotate(-12deg);
+  stroke-width: 1.7;
+}
+.solid {
+  background: var(--green);
+  color: white;
+  padding: 0 20px;
+  height: 46px;
+  border-radius: 10px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.solid:hover {
+  background: var(--ink);
+  color: white;
+}
+.hero {
+  background: var(--mint);
+  overflow: hidden;
+}
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(490px, 39vw, 575px);
+  padding: 54px 0;
+}
+.copy {
+  width: 49%;
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: -0.045em;
+  line-height: 1.01;
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(62px, 6.05vw, 88px);
+}
+.copy p {
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.52;
+  max-width: 465px;
+  color: #35584e;
+  margin: 22px 0 29px;
+}
+.art {
+  position: absolute;
+  right: -5%;
+  width: 56%;
+  mix-blend-mode: multiply;
+}
+.search {
+  background: white;
+  padding: 7px 7px 7px 19px;
+  border: 1px solid #c4d9ce;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 15px;
+  box-shadow: 0 5px 14px #1043310b;
+  max-width: 540px;
+}
+.search > svg {
+  width: 24px;
+  height: 24px;
+  color: #527268;
+}
+.search input {
+  min-width: 0;
+  flex: 1;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+.search input::placeholder {
+  text-transform: none;
+  color: #687a74;
+}
+.search .solid {
+  height: 52px;
+  font-size: 16px;
+  gap: 16px;
+  padding: 0 23px;
+}
+.hint,
+[role="alert"] {
+  font-size: 14px;
+  margin-top: 15px;
+  color: #49665d;
+}
+.hint button {
+  margin-left: 5px;
+  color: var(--green);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: 0.04em;
+}
+[role="alert"] {
+  color: #9b3716;
+}
+.feed {
+  padding: 48px 0 70px;
+}
+h2 {
+  font-size: clamp(32px, 3vw, 43px);
+}
+.feed > .flex {
+  margin-bottom: 26px;
+}
+.feed > .flex button {
+  color: var(--green);
+}
+.card {
+  display: block;
+  text-align: left;
+  min-width: 0;
+}
+.card img,
+.fallback {
+  width: 100%;
+  aspect-ratio: 2.18;
+  object-fit: cover;
+  border-radius: 13px;
+  margin-bottom: 15px;
+}
+.fallback {
+  justify-content: center;
+  background: var(--mint);
+}
+.card strong {
+  font-size: 19px;
+  letter-spacing: 0.04em;
+}
+.card b {
+  background: var(--mint);
+  border-radius: 7px;
+  padding: 3px 10px;
+}
+.meta {
+  width: 100%;
+  font-size: 14px;
+  color: #536d64;
+  font-weight: 400;
+  gap: 5px;
+  margin-top: 6px;
+}
+.meta svg {
+  width: 16px;
+}
+time {
+  margin-left: auto;
+  color: #536d64;
+  font-size: 14px;
+}
+footer {
+  padding: 25px 0;
+  border-top: 1px solid #dae6df;
+  font-size: 14px;
+  gap: 20px;
+}
+dialog {
+  margin: auto;
+  border-radius: 20px;
+  width: min(500px, 94vw);
+  max-height: 90dvh;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #06281fc2;
+}
+article {
+  padding: 34px;
+  overflow-wrap: anywhere;
+}
+article p {
+  margin: 16px 0;
+  color: #446158;
+}
+.close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  padding: 5px;
+}
+article h2 {
+  font-size: 34px;
+  padding-right: 20px;
+}
+.event {
+  border-top: 1px solid #cbdcd6;
+  padding-top: 20px;
+  margin-top: 24px;
+}
+.event time {
+  float: right;
+}
+.event img {
+  width: 100%;
+  border-radius: 9px;
+  margin-top: 12px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+}
+label input,
+select,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid #adc7bd;
+  border-radius: 8px;
+  margin: 5px 0 14px;
+  font-weight: 400;
+  font-size: 16px;
+}
+input::file-selector-button {
+  background: var(--mint);
+  padding: 4px 8px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+@media (max-width: 950px) {
+  .wrap {
+    width: 90%;
+  }
+  .copy {
+    width: 55%;
+  }
+  .art {
+    width: 51%;
+    right: -6%;
+  }
+  .search .solid {
+    padding: 0 14px;
+    gap: 6px;
+  }
+  .meta {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 760px) {
+  nav {
+    height: 68px;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 30px;
+  }
+  .help,
+  .signin svg {
+    display: none;
+  }
+  nav > div {
+    gap: 13px !important;
+  }
+  nav button {
+    font-size: 13px;
+  }
+  nav .solid {
+    height: 39px;
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .inner {
+    display: block;
+    padding: 40px 0 0;
+  }
+  .copy {
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(45px, 12vw, 65px);
+  }
+  .copy p {
+    font-size: 16px;
+    margin: 17px 0 22px;
+  }
+  .art {
+    display: block;
+    position: relative;
+    width: 88%;
+    max-width: 410px;
+    right: auto;
+    margin: 12px auto 10px;
+  }
+  .search {
+    gap: 7px;
+    padding: 5px 5px 5px 10px;
+  }
+  .search .solid {
+    font-size: 14px;
+    height: 46px;
+  }
+  .search input {
+    font-size: 16px;
+  }
+  .search button svg {
+    display: none;
+  }
+  .hint {
+    margin-top: 10px;
+  }
+  .feed {
+    padding: 32px 0;
+  }
+  .feed > .flex {
+    margin-bottom: 20px;
+  }
+  .feed > .flex button {
+    font-size: 14px;
+  }
+  article {
+    padding: 28px 20px;
+  }
+  footer button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .search > svg,
+  nav .solid svg {
+    display: none;
+  }
+  h2 {
+    font-size: 28px;
+  }
+}
